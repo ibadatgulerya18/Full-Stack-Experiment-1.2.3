@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ticket Booking System</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f4f4;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0px 10px 25px rgba(0,0,0,0.15);
+text-align:center;
+width:350px;
+}
+
+button{
+padding:12px 20px;
+font-size:16px;
+background:#007BFF;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+margin-top:15px;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>🎟 Concurrent Ticket Booking</h2>
+
+<p id="status">Click below to book a ticket</p>
+
+<button onclick="bookTicket()">Book Ticket</button>
+
+</div>
+
+<script>
+
+async function bookTicket(){
+
+document.getElementById("status").innerText="Processing...";
+
+const res = await fetch("/api/book",{
+method:"POST"
+});
+
+const data = await res.json();
+
+if(data.success){
+
+document.getElementById("status").innerText =
+"Booking ID: "+data.bookingId+" | Remaining: "+data.remaining;
+
+}else{
+
+document.getElementById("status").innerText = data.message;
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
